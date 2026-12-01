@@ -61,8 +61,8 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=relea
 - [x] Signing material and private environment files excluded — `.gitignore`.
 - [x] Camera and Internet declared; iOS usage strings — `AndroidManifest.xml` and `Info.plist`.
 - [x] Release uses HTTPS with a ten-second timeout — `api_client.dart`.
-- [ ] Production build made with `env/prod.json`.
-- [ ] Obfuscation enabled and per-version symbols archived.
+- [x] Production build made with `env/prod.json`; APK metadata and signing certificate in [docs/signing.md](docs/signing.md).
+- [x] Obfuscated arm64 APK and matching `symbols/` archived for `1.0.0+1` and `1.0.1+2`.
 - [ ] APK installed from file on a **physical phone using mobile data**.
 - [ ] First launch, offline launch, denied camera permission and rotation checked.
 - [ ] Installed About screen verified against the release version and host.
