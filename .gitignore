@@ -47,3 +47,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+*.jks
+*.keystore
+android/key.properties
+env/*.local.json
+/releases/
+/android/.kotlin/
+/backend/db.json
+/backend/node_modules/
