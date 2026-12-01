@@ -6,4 +6,5 @@ abstract interface class ShelfRepository {
   Future<ShelfEntry> create(ShelfEntry draft);
   Future<ShelfEntry> update(ShelfEntry entry);
   Future<void> delete(String id);
+  void close();
 }

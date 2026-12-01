@@ -1,6 +1,6 @@
 import 'api_exception.dart';
 
-String errorMessage(ApiException error) => switch(error) {
+String errorMessage(ApiException error) => switch (error) {
   NoConnectionException() => 'No connection',
   UnauthorizedException() => 'Sign-in rejected',
   NotFoundException() => 'Not found on the server',
