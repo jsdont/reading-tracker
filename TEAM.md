@@ -21,6 +21,13 @@ Implementation is on `feature/reading-tracker`. The review target is `main`; the
 
 Run `git shortlog -sn HEAD` on defence day. All implementation commits currently have one author; the two-person 35% threshold is not met.
 
+Snapshot after the 1.0.1 cache change:
+
+```text
+$ git shortlog -sn de8450b
+     6  Daniyal
+```
+
 ## Decisions
 
 - **Catalogue:** Open Library, `https://openlibrary.org/search.json`; request work and edition fields together. — Daniyal

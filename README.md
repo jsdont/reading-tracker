@@ -56,7 +56,7 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=relea
 - [x] Version bumped from `1.0.0+1` to `1.0.1+2` — `pubspec.yaml`, `CHANGELOG.md`.
 - [x] Display name and original adaptive icon — platform manifests and `assets/icon.png`.
 - [x] Android 12 splash — `android/app/src/main/res/values-v31/styles.xml`.
-- [ ] Analyzer, formatter and tests verified together.
+- [x] Analyzer, formatter and 35 offline tests — verified below.
 - [x] Release logging disabled — `ApiClient._send`.
 - [x] Signing material and private environment files excluded — `.gitignore`.
 - [x] Camera and Internet declared; iOS usage strings — `AndroidManifest.xml` and `Info.plist`.
@@ -68,3 +68,13 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=relea
 - [ ] Installed About screen verified against the release version and host.
 
 [Package verdicts](docs/packages.md) · [Annotated stack trace](docs/trace.md) · [Release history](CHANGELOG.md).
+
+```text
+$ flutter analyze
+No issues found!
+$ dart format .
+Formatted 60 files (0 changed).
+$ flutter test
+00:01 +35: All tests passed!
+$ tool/check_layers.sh
+```
