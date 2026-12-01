@@ -32,6 +32,8 @@ Future<void> main() async {
   const store = SecureStore();
   final prefs = await SharedPreferences.getInstance();
   final info = await PackageInfo.fromPlatform();
+  final cache = CatalogueCache();
+  final initialQuery = Env.useFakes ? '' : await cache.lastQuery();
   bool signedIn;
   try {
     signedIn = await store.hasSession();
@@ -45,6 +47,8 @@ Future<void> main() async {
         info: info,
         store: store,
         photoPrefs: SharedPreferencesAsync(),
+        cache: cache,
+        initialQuery: initialQuery,
       ),
     ),
   );
@@ -56,10 +60,14 @@ class ReadingTracker extends StatelessWidget {
     required this.info,
     required this.store,
     required this.photoPrefs,
+    required this.cache,
+    required this.initialQuery,
   });
   final PackageInfo info;
   final SecureStore store;
   final SharedPreferencesAsync photoPrefs;
+  final CatalogueCache cache;
+  final String initialQuery;
   @override
   Widget build(BuildContext context) {
     final account = context.watch<AccountModel>();
@@ -70,10 +78,7 @@ class ReadingTracker extends StatelessWidget {
           dispose: (_, repo) => repo.close(),
           create: (_) => Env.useFakes
               ? FakeBookRepository()
-              : HttpBookRepository(
-                  ApiClient.network(host: Env.host),
-                  CatalogueCache(),
-                ),
+              : HttpBookRepository(ApiClient.network(host: Env.host), cache),
         ),
         Provider<ShelfRepository>(
           dispose: (_, repo) => repo.close(),
@@ -84,7 +89,8 @@ class ReadingTracker extends StatelessWidget {
                 ),
         ),
         ChangeNotifierProvider(
-          create: (c) => CatalogueModel(c.read<BookRepository>())..load(),
+          create: (c) =>
+              CatalogueModel(c.read<BookRepository>())..load(initialQuery),
         ),
         ChangeNotifierProvider(
           create: (c) => ShelfModel(c.read<ShelfRepository>())..load(),
@@ -99,7 +105,9 @@ class ReadingTracker extends StatelessWidget {
           colorSchemeSeed: const Color(0xff253b65),
         ),
         themeMode: account.dark ? ThemeMode.dark : ThemeMode.light,
-        home: account.signedIn ? const CatalogueScreen() : const LoginScreen(),
+        home: account.signedIn
+            ? CatalogueScreen(initialQuery: initialQuery)
+            : const LoginScreen(),
         routes: {
           Routes.shelf: (_) => const ShelfScreen(),
           Routes.settings: (_) => SettingsScreen(photoPrefs: photoPrefs),

@@ -22,10 +22,28 @@ class CatalogueCache {
     }
   }
 
-  Future<List<dynamic>?> read(String query) async {
+  Future<dynamic> _snapshot() async {
     final file = File('${(await directory()).path}/books.json');
     if (!await file.exists()) return null;
-    final data = jsonDecode(await file.readAsString());
+    return jsonDecode(await file.readAsString());
+  }
+
+  Future<String> lastQuery() async {
+    try {
+      if (await _snapshot() case {
+        'query': final String query,
+        'books': List(),
+      }) {
+        return query;
+      }
+    } on Exception {
+      return '';
+    }
+    return '';
+  }
+
+  Future<List<dynamic>?> read(String query) async {
+    final data = await _snapshot();
     if (data case {'query': final String saved, 'books': final List books}
         when saved == query) {
       return books;

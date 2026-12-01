@@ -2,14 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 import 'package:reading_tracker/features/shelf/entry_text_field.dart';
 
-final draft = ShelfEntry(
-  workKey: '/works/1',
-  title: 'A book',
-  status: 'Reading',
-  pagesRead: 12,
-  goalDate: DateTime(2027, 1, 20),
-  review: '',
-);
+import 'entry_fixture.dart';
+
 void main() {
   test('shelf entry round-trips numbers, status and date', () {
     final entry = ShelfEntry.fromJson({...draft.toJson(), 'pagesRead': 12.0});

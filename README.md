@@ -23,7 +23,7 @@ Sign in with **reader@example.org** / **readbooks** (demo account). The fake bui
 - `core/api`: injected HTTP client, 10-second timeout, checked status codes, typed errors.
 - Real and deterministic repositories implement the same interfaces; `main.dart` chooses them.
 - Preferences store appearance and the workspace address, secure storage holds the token, Documents holds books and photos.
-- Offline tests cover JSON, status mapping, race conditions, authentication, CRUD, validation and both Retry screens.
+- `flutter test`: 35 offline tests cover JSON, status mapping, race conditions, authentication, CRUD, validation and both Retry screens.
 
 ## Team
 
@@ -53,7 +53,7 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=relea
 ```
 
 - [x] Final application and bundle ID — `kz.daniyal.readingtracker`.
-- [ ] Version name and build number bumped.
+- [x] Version bumped from `1.0.0+1` to `1.0.1+2` — `pubspec.yaml`, `CHANGELOG.md`.
 - [x] Display name and original adaptive icon — platform manifests and `assets/icon.png`.
 - [x] Android 12 splash — `android/app/src/main/res/values-v31/styles.xml`.
 - [ ] Analyzer, formatter and tests verified together.

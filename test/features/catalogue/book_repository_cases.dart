@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -22,6 +23,34 @@ class _MemoryCache extends Fake implements CatalogueCache {
 }
 
 void main() {
+  test('a slow old search cannot overwrite the offline snapshot', () async {
+    final slow = Completer<http.Response>();
+    final started = Completer<void>();
+    final cache = _MemoryCache();
+    final good = http.Response(
+      jsonEncode({
+        'docs': [FakeBookRepository.books.first.toJson()],
+      }),
+      200,
+    );
+    final api = ApiClient(
+      MockClient((r) async {
+        if (r.url.queryParameters['q'] == 'slow') {
+          started.complete();
+          return slow.future;
+        }
+        return good;
+      }),
+      host: 'example.org',
+    );
+    final repo = HttpBookRepository(api, cache);
+    final old = repo.search('slow');
+    await started.future;
+    await repo.search('Hobbit');
+    slow.complete(good);
+    await old;
+    expect(cache.values.keys, ['Hobbit']);
+  });
   test(
     'queries Open Library and falls back only to matching cached results',
     () async {

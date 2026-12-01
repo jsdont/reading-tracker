@@ -10,7 +10,8 @@ import 'catalogue_model.dart';
 part 'catalogue_screen_state.dart';
 
 class CatalogueScreen extends StatefulWidget {
-  const CatalogueScreen({super.key});
+  const CatalogueScreen({super.key, this.initialQuery = ''});
+  final String initialQuery;
   @override
   State<CatalogueScreen> createState() => _CatalogueScreenState();
 }

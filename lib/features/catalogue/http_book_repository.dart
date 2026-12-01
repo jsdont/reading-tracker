@@ -11,10 +11,13 @@ class HttpBookRepository implements BookRepository {
   HttpBookRepository(this._api, this._cache);
   final ApiClient _api;
   final CatalogueCache _cache;
+  int _searchNumber = 0;
+  Future<void> _pendingWrite = Future.value();
   @override
   void close() => _api.close();
   @override
   Future<BookPage> search(String query) async {
+    final number = ++_searchNumber;
     try {
       final data = await _api.get(
         '/search.json',
@@ -28,11 +31,15 @@ class HttpBookRepository implements BookRepository {
         throw const FormatException('response: expected an object');
       }
       final books = _parse(field<List>(data, 'docs'));
-      try {
-        await _cache.save(query, books.map((b) => b.toJson()).toList());
-      } on Exception {
-        if (kDebugMode) debugPrint('Catalogue cache unavailable for writing');
-      }
+      _pendingWrite = _pendingWrite.then((_) async {
+        if (number != _searchNumber) return;
+        try {
+          await _cache.save(query, books.map((b) => b.toJson()).toList());
+        } on Exception {
+          if (kDebugMode) debugPrint('Catalogue cache unavailable for writing');
+        }
+      });
+      await _pendingWrite;
       return (items: books, stale: false);
     } on NoConnectionException {
       try {

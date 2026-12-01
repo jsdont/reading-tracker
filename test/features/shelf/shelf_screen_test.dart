@@ -7,8 +7,8 @@ import 'package:reading_tracker/features/shelf/fake_shelf_repository.dart';
 import 'package:reading_tracker/features/shelf/shelf_model.dart';
 import 'package:reading_tracker/features/shelf/shelf_screen.dart';
 
-import '../account/account_model_test.dart' show MemorySession;
-import 'shelf_entry_test.dart' show draft;
+import '../account/memory_session.dart';
+import 'entry_fixture.dart';
 
 void main() {
   testWidgets('shelf Retry recovers, and removal requires confirmation', (

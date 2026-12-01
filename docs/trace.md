@@ -22,4 +22,4 @@ FormatException: first_publish_year: expected num?, received String
 
 **Message:** the problem is the wire type of a specific field, not connectivity.
 **First own frame:** column 3 of `json_field.dart:5` rejects the value, called from the book decoder at column 13.
-**Path:** `CatalogueModel.load` awaited the repository; `BrokenWire.search` resumed and invoked the decoder. The HTTP repository catches the same `FormatException` and reports `BadResponseException('books: …')`; `book_repository_test.dart` checks both the resource and the field through `MockClient`.
+**Path:** `CatalogueModel.load` awaited the repository; `BrokenWire.search` resumed and invoked the decoder. The HTTP repository catches the same `FormatException` and reports `BadResponseException('books: …')`; `book_repository_cases.dart` checks both the resource and the field through `MockClient`.

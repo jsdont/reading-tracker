@@ -7,7 +7,7 @@ import 'package:reading_tracker/core/api/api_client.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
 import 'package:reading_tracker/features/shelf/http_shelf_repository.dart';
 
-import 'shelf_entry_test.dart' show draft;
+import 'entry_fixture.dart';
 
 void main() {
   test(

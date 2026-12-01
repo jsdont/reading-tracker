@@ -1,7 +1,7 @@
 part of 'catalogue_screen.dart';
 
 class _CatalogueScreenState extends State<CatalogueScreen> {
-  final _search = TextEditingController();
+  late final _search = TextEditingController(text: widget.initialQuery);
   @override
   void dispose() {
     _search.dispose();

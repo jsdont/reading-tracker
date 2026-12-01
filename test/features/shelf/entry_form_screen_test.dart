@@ -6,7 +6,7 @@ import 'package:reading_tracker/features/shelf/fake_shelf_repository.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 import 'package:reading_tracker/features/shelf/shelf_model.dart';
 
-import 'shelf_entry_test.dart' show draft;
+import 'entry_fixture.dart';
 
 void main() {
   testWidgets(
