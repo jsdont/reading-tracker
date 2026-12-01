@@ -65,7 +65,7 @@ flutter build apk --release --split-per-abi --obfuscate --split-debug-info=relea
 - [x] Obfuscated arm64 APK and matching `symbols/` archived for `1.0.0+1` and `1.0.1+2`.
 - [ ] APK installed from file on a **physical phone using mobile data**.
 - [ ] First launch, offline launch, denied camera permission and rotation checked.
-- [ ] Installed About screen verified against the release version and host.
+- [x] Installed About screen on the Android emulator shows `1.0.1 (2)` · `release` · `prod` · `openlibrary.org` — [capture](docs/about-emulator.png).
 
 [Package verdicts](docs/packages.md) · [Annotated stack trace](docs/trace.md) · [Release history](CHANGELOG.md).
 
